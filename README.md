@@ -18,7 +18,7 @@ The source is [Laptop Price by muhammetvarl on Kaggle](https://www.kaggle.com/da
 
 ## What the notebook covers
 
-Start with Part 1 to inspect the raw data and view feature distributions. Part 2 splits the data by matching laptop specifications. Part 5 follows the Keras lab with separate cells for building, compiling, and fitting the reference network.
+Start with Part 1 to inspect the raw data and view feature distributions. Part 2 removes 28 exact repeats, averages the remaining prices for each configuration, and splits the resulting 1,252 rows using train_test_split. The split has 800 training, 201 validation, and 251 test rows. Test errors are measured against the observed mean price for each configuration. Part 5 follows the Keras lab with separate cells for building, compiling, and fitting the reference network.
 
 | Requirement | Notebook section |
 |---|---|
@@ -44,14 +44,14 @@ The notebook estimates the price of a [Lenovo IdeaPad Slim 3 15AMN8 listed on Co
 
 | Model | Validation MAE (EUR) | Test MAE (EUR) | Test R² |
 |---|---:|---:|---:|
-| LinearRegression | 214.56 | 253.69 | 0.758 |
-| Reference NN / C: thousands of euros | 163.62 | 206.18 | 0.842 |
-| A: wider network | 161.73 | 209.84 | 0.834 |
-| B: SGD | 211.88 | 236.23 | 0.792 |
-| C: raw euros | 173.04 | 216.80 | 0.806 |
-| Large: prolonged training | 170.70 | 197.75 | 0.849 |
-| Large: regularization + early stopping | 153.87 | 200.88 | 0.843 |
+| LinearRegression | 238.63 | 240.90 | 0.768 |
+| Reference / C: thousands | 199.59 | 211.28 | 0.840 |
+| A: wider network | 174.72 | 195.02 | 0.854 |
+| B: SGD | 219.88 | 244.21 | 0.771 |
+| C: raw euros | 203.10 | 208.73 | 0.800 |
+| Large: prolonged training | 183.96 | 184.60 | 0.877 |
+| Large: regularized + early stop | 182.62 | 198.71 | 0.840 |
 
-Scaling the target to thousands of euros reduced test MAE by EUR 10.61 relative to raw-euro training. With prolonged training, validation error rose while training error fell. The regularized model had the lowest validation MAE, and the prolonged run scored slightly better on this particular test split. The selected network's test MAE was EUR 52.81 lower than linear regression's.
+The final model was selected by validation MAE: **A: wider network**.
 
-For the external listing, the selected network estimated EUR 1,542.66 against an asking price of EUR 899.00. The EUR 643.66 gap illustrates how prediction quality can change when moving from historical data to a new product.
+For the external listing, it estimated EUR 1,466.05 against an asking price of EUR 899.00.
