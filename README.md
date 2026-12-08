@@ -51,3 +51,5 @@ The notebook estimates the price of a [Lenovo IdeaPad Slim 3 15AMN8 listed on Co
 | Large: regularization + early stopping | 153.87 | 200.88 | 0.843 |
 
 Scaling the target to thousands of euros reduced test MAE by EUR 10.61 relative to raw-euro training. With prolonged training, validation error rose while training error fell. The regularized model had the lowest validation MAE, and the prolonged run scored slightly better on this particular test split. The selected network's test MAE was EUR 52.81 lower than linear regression's.
+
+For the external listing, the selected network estimated EUR 1,542.66 against an asking price of EUR 899.00. The EUR 643.66 gap illustrates how prediction quality can change when moving from historical data to a new product.
