@@ -18,11 +18,13 @@ The source is [Laptop Price by muhammetvarl on Kaggle](https://www.kaggle.com/da
 
 ## What the notebook covers
 
+Start with Part 1 to inspect the raw data and view feature distributions. Part 2 compares the row-level split from the lab with the grouped split used for this CSV. Part 5 follows the Keras lab with separate cells for building, compiling, and fitting the reference network.
+
 | Requirement | Notebook section |
 |---|---|
 | Inspect raw features, missingness, duplicates, rare values and price distribution | 1 |
 | Split before preparation. Keep matching configurations together and fit preprocessing on training data | 2–4 |
-| Fit a LinearRegression baseline | 5 |
+| Fit a LinearRegression baseline | 4 |
 | Train a dense Keras model and plot training and validation loss | 6–7 |
 | Overfit a large network and compare with regularization and early stopping | 8–9 |
 | Compare width, optimizer, and target units with one controlled change per experiment | 6–7, 9 |
