@@ -14,11 +14,11 @@ python -m venv .venv
 
 Open **Team3_Laptop_Price.ipynb**, select the environment's Python kernel and run **Restart Kernel and Run All Cells**. The executed notebook includes tables and plots for reference. Training uses the CPU.
 
-The source is [Laptop Price by muhammetvarl on Kaggle](https://www.kaggle.com/datasets/muhammetvarl/laptop-price). The notebook first looks for `data/laptop_price.csv` and otherwise downloads the Kaggle archive. If the service is inaccessible, download that archive and extract the CSV to the same location before rerunning. The CSV is ignored by Git so the project can be shared while the dataset remains at its source.
+The source is [Laptop Price by muhammetvarl on Kaggle](https://www.kaggle.com/datasets/muhammetvarl/laptop-price). If `data/laptop_price.csv` already exists, the notebook uses it directly. On a fresh checkout, the notebook downloads and extracts the Kaggle CSV. If Kaggle is unavailable, download the ZIP from the source link and place the extracted CSV at that path.
 
 ## What the notebook covers
 
-Start with Part 1 to inspect the raw data and view feature distributions. Part 2 compares the row-level split from the lab with the grouped split used for this CSV. Part 5 follows the Keras lab with separate cells for building, compiling, and fitting the reference network.
+Start with Part 1 to inspect the raw data and view feature distributions. Part 2 splits the data by matching laptop specifications. Part 5 follows the Keras lab with separate cells for building, compiling, and fitting the reference network.
 
 | Requirement | Notebook section |
 |---|---|
